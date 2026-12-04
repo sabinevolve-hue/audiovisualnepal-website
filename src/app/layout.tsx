@@ -71,15 +71,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className="font-body antialiased"
         style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }}
       >
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-C4DN5S74PT"
-          strategy="afterInteractive"
-        />
+        {/* GA4. Not loaded in automated browsers (scripted crawlers): Nov 2026 showed ~450 zero-engagement
+            "Direct" Chrome visits from the US, Singapore, Brazil and Vietnam. gtag() stays defined so
+            LeadAttribution's calls never throw. */}
         <Script id="ga-gtag" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-C4DN5S74PT');`}
+if (!(navigator.webdriver||/HeadlessChrome|Lighthouse|PhantomJS/.test(navigator.userAgent))) {
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-C4DN5S74PT'; document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-C4DN5S74PT');
+}`}
         </Script>
         <a href="#avn-main" className="skip-link">Skip to content</a>
         <Header />
