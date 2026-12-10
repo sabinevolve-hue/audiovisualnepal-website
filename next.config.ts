@@ -32,6 +32,12 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'www.dsppatech.com' },
     ],
   },
+  async redirects() {
+    return [
+      // LCM now has a full product page (specs + brochure); the thin catalogue page is no longer built.
+      { source: '/brands/lampro/p/lcm', destination: '/products/led-displays/lampro-lcm', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {
